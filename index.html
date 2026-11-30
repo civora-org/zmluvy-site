@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Končiace zmluvy verejného sektora pre dodávateľov | Civora</title>
+<meta name="description" content="Vaše zmluvy s verejným sektorom a končiace zmluvy iných dodávateľov z Centrálneho registra zmlúv, aj s dodatkami. Pošlite IČO a prvý prehľad pre Excel dostanete zadarmo.">
+<link rel="canonical" href="https://zmluvy.civora.sk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:url" content="https://zmluvy.civora.sk/">
+<meta property="og:title" content="Vedzte o končiacich zmluvách skôr ako konkurencia">
+<meta property="og:description" content="Zmluvy z Centrálneho registra zmlúv aj s dodatkami: vaše vlastné a končiace zmluvy iných dodávateľov. Prvý prehľad zadarmo.">
+<meta name="theme-color" content="#fbf6ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/alegreya-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya-sans-latin-ext-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-sk-ext-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/alegreya-sans-latin-ext-700.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/alegreya-sans-latin-700.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:optional;src:url('fonts/source-sans-3-sk-ext-400.woff2') format('woff2');unicode-range:U+010C-010F,U+011A-011B,U+0139-013A,U+013D-013E,U+0147-0148,U+0154-0155,U+0158-0159,U+0160-0161,U+0164-0165,U+016E-016F,U+017D-017E}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:optional;src:url('fonts/source-sans-3-latin-400.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:optional;src:url('fonts/source-sans-3-sk-ext-600.woff2') format('woff2');unicode-range:U+010C-010F,U+011A-011B,U+0139-013A,U+013D-013E,U+0147-0148,U+0154-0155,U+0158-0159,U+0160-0161,U+0164-0165,U+016E-016F,U+017D-017E}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:optional;src:url('fonts/source-sans-3-latin-600.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --civora-indigo:#34408a;
+  --civora-indigo-deep:#232c63;
+  --civora-terracotta:#b5523a;
+  --civora-terracotta-deep:#9a4430;
+  --civora-clay-tint:#f4d9cc;
+  --civora-paper:#fbf6ee;
+  --civora-cream:#f3e9db;
+  --civora-rule:#e3d8c8;
+  --civora-ink:#2b2a40;
+  --civora-muted:#5b576c;
+  --civora-font-display:"Alegreya Sans",system-ui,sans-serif;
+  --civora-font-text:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --civora-radius:10px;
+  --civora-measure:66ch;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gutter:clamp(20px,5vw,48px);
+  --sheet-line:#d9cdbb;
+  --mr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg fill='%23fbf6ee'%3E%3Ccircle cx='11' cy='11' r='2.4'/%3E%3Ccircle cx='11' cy='5' r='1.7'/%3E%3Ccircle cx='11' cy='17' r='1.7'/%3E%3Ccircle cx='5' cy='11' r='1.7'/%3E%3Ccircle cx='17' cy='11' r='1.7'/%3E%3Ccircle cx='0' cy='0' r='1.3'/%3E%3Ccircle cx='22' cy='0' r='1.3'/%3E%3Ccircle cx='0' cy='22' r='1.3'/%3E%3Ccircle cx='22' cy='22' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+  scrollbar-color:#b9ab97 var(--civora-paper);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--civora-paper);color:var(--civora-ink);font-family:var(--civora-font-text);font-size:1.125rem;line-height:1.55;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--civora-clay-tint);color:var(--civora-ink)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--civora-indigo);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--civora-indigo-deep);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--civora-indigo);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--civora-ink);color:#fff;padding:10px 16px;border-radius:var(--civora-radius);z-index:10}
+.skip:focus{left:var(--gutter)}
+.skip:hover{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:var(--gutter)}
+h1,h2,h3{margin:0;font-family:var(--civora-font-display);font-weight:700;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.4rem,1.3rem + 3.6vw,3.85rem);letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,1.3rem + 2vw,2.75rem);letter-spacing:-.008em}
+h3{font-size:1.5rem;line-height:1.15}
+p{margin:0;max-width:var(--civora-measure);text-wrap:pretty}
+section{padding-block:clamp(56px,8vw,104px)}
+.num{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--civora-muted);border-radius:4px}
+.brand img{height:38px;width:auto}
+.brand span{font-size:.9375rem;line-height:1.25;max-width:20ch;padding-left:14px;border-left:1px solid var(--civora-rule)}
+.nav{display:flex;align-items:center;gap:clamp(14px,3vw,32px);font-size:1rem;font-weight:600}
+.nav a{color:var(--civora-ink);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--civora-ink);border-bottom-color:var(--civora-indigo)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--civora-terracotta);color:#fff;font-weight:600;font-size:1.0625rem;text-decoration:none;border:1px solid var(--civora-terracotta);white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
+.btn:hover{background:var(--civora-terracotta-deep);border-color:var(--civora-terracotta-deep);color:#fff}
+.btn--line{background:transparent;color:var(--civora-indigo);border-color:var(--civora-indigo);min-height:44px;padding:0 22px;font-size:1rem}
+.btn--line:hover{background:var(--civora-indigo);border-color:var(--civora-indigo);color:var(--civora-paper)}
+
+/* hero: the sheet a supplier receives */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(20px,4vw,48px) clamp(48px,7vw,88px)}
+.hero p.lead{font-size:1.3125rem;line-height:1.5;margin-top:24px;max-width:32ch}
+.hero .actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+.hero .actions a.link{font-weight:600;font-size:1.0625rem}
+.hero p.small{font-size:1rem;color:var(--civora-muted);margin-top:18px;max-width:40ch}
+
+.sheet{background:var(--civora-paper);border:1px solid var(--sheet-line);border-radius:var(--civora-radius);box-shadow:0 10px 18px -14px rgba(35,44,99,.4);overflow:hidden;min-width:0}
+.sheet__bar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:var(--civora-cream);border-bottom:1px solid var(--sheet-line);padding:12px 14px 0}
+.tabs{display:flex;gap:4px}
+.tab{appearance:none;font:600 .9375rem/1 var(--civora-font-text);color:var(--civora-muted);background:transparent;border:1px solid transparent;border-bottom:0;border-radius:999px 999px 0 0;padding:11px 20px 12px;cursor:pointer;margin-bottom:-1px;transition:color .15s ease,background-color .15s ease}
+.tab:hover{color:var(--civora-ink)}
+.tab[aria-selected="true"]{background:var(--civora-paper);color:var(--civora-indigo);border-color:var(--sheet-line)}
+.tab:focus-visible{outline-offset:-3px}
+.sheet__stamp{font-size:.8125rem;color:var(--civora-muted);padding-bottom:12px;white-space:nowrap}
+.grid{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.35}
+.grid th{font-weight:600;font-size:.8125rem;color:var(--civora-muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--sheet-line);background:var(--civora-paper)}
+.grid td{padding:11px 12px;border-bottom:1px solid var(--civora-rule);vertical-align:top}
+.grid tr:last-child td{border-bottom:0}
+.grid th.r,.grid td.r{text-align:right}
+.grid td.who strong{font-weight:600}
+.grid td.who a{font-weight:600;color:var(--civora-indigo);text-decoration:underline;text-decoration-color:rgba(52,64,138,.4);text-underline-offset:.18em}
+.grid td.who a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+.grid td.who span{display:block;color:var(--civora-muted);font-size:.875rem;margin-top:2px}
+.grid .note{display:block;font-size:.8125rem;color:var(--civora-indigo);margin-top:3px;white-space:normal}
+.grid .note a{color:inherit}
+.days{display:inline-block;min-width:4.6em;text-align:right;padding:2px 8px;border-radius:999px}
+.days--soon{background:var(--civora-clay-tint);font-weight:600;color:var(--civora-ink)}
+.days--mid{background:var(--civora-cream);font-weight:600}
+.days--none{color:var(--civora-muted)}
+.days--renewed{color:var(--civora-indigo);font-weight:600}
+.sheet__foot{max-width:none;margin:0;font-size:.8125rem;color:var(--civora-muted);padding:10px 14px 12px;border-top:1px solid var(--sheet-line);background:var(--civora-cream)}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr)}
+.sheet__bar{grid-row:1}
+[role="tabpanel"]{grid-row:2;grid-column:1;display:flex;flex-direction:column}
+[role="tabpanel"][hidden]{display:flex;visibility:hidden}
+.sheet__foot{margin-top:auto !important}
+.panel-in tbody tr{animation:rowin .5s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes rowin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* two offers */
+.offers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid var(--civora-rule)}
+.offer{padding:clamp(28px,4vw,44px) clamp(0px,4vw,48px) 0 0}
+.offer + .offer{padding-left:clamp(24px,4vw,48px);border-left:1px solid var(--civora-rule)}
+.offer h3{font-size:clamp(1.5rem,1.2rem + 1vw,1.875rem)}
+.offer p{margin-top:12px;color:var(--civora-muted);max-width:44ch}
+.offer p.for{margin-top:16px;font-size:1rem;color:var(--civora-ink)}
+.offers-head p{margin-top:16px;color:var(--civora-muted);max-width:52ch}
+.offers-head{margin-bottom:clamp(32px,5vw,48px)}
+
+/* how we read the register */
+.tint{background:var(--civora-cream)}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}
+.split .lede p{margin-top:16px;color:var(--civora-muted)}
+.split .lede p.stat{margin-top:28px;padding-top:20px;border-top:1px solid var(--civora-rule);color:var(--civora-ink)}
+.stat strong{display:block;font:700 clamp(2.5rem,2rem + 2vw,3.5rem)/1 var(--civora-font-display);color:var(--civora-indigo);margin-bottom:8px}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{padding:22px 0 22px 44px;border-top:1px solid var(--civora-rule);position:relative}
+.checks li:last-child{border-bottom:1px solid var(--civora-rule)}
+.checks li::before{content:"";position:absolute;left:0;top:26px;width:22px;height:28px;border-radius:11px 11px 2px 2px;background:var(--civora-indigo)}
+.checks li.lit::before{background:var(--civora-terracotta)}
+.checks h3{font-size:1.375rem;color:var(--civora-indigo)}
+.checks p{margin-top:6px;color:var(--civora-muted);font-size:1.0625rem;max-width:50ch}
+.checks-note{margin-top:20px;font-size:1rem;color:var(--civora-muted)}
+
+/* plans as a ledger */
+.plans-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
+.plans-head p{margin-top:14px;color:var(--civora-muted);max-width:52ch}
+.switch{display:inline-flex;border:1px solid var(--sheet-line);border-radius:999px;padding:3px;background:var(--civora-cream)}
+.switch button{appearance:none;border:0;background:transparent;font:600 .9375rem/1 var(--civora-font-text);color:var(--civora-muted);padding:10px 16px;border-radius:999px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--civora-paper);color:var(--civora-indigo);box-shadow:0 1px 3px rgba(35,44,99,.15)}
+.ledger{list-style:none;margin:clamp(28px,4vw,40px) 0 0;padding:0;border-top:1px solid var(--civora-ink)}
+.plan{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,5fr) 11rem;gap:8px 28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--civora-rule)}
+.plan h3{font-size:1.625rem}
+.plan .badge{display:inline-block;margin-left:10px;vertical-align:4px;font:600 .8125rem/1 var(--civora-font-text);color:var(--civora-indigo);border:1px solid var(--civora-indigo);border-radius:999px;padding:5px 10px}
+.plan .price{font:700 1.625rem/1.1 var(--civora-font-display)}
+.plan .price small{font:400 1rem/1.2 var(--civora-font-text);color:var(--civora-muted);margin-left:4px}
+.plan .what{color:var(--civora-muted);font-size:1.0625rem}
+.plan .btn{justify-self:end}
+.plan--pick{background:linear-gradient(var(--civora-cream),var(--civora-cream)) no-repeat;background-size:100% 100%;margin-inline:calc(var(--gutter) * -0.5);padding-inline:calc(var(--gutter) * .5);border-radius:var(--civora-radius);border-bottom-color:transparent}
+.plans-foot{margin-top:20px;font-size:1rem;color:var(--civora-muted)}
+.plans-foot p + p{margin-top:6px}
+
+/* the one strict indigo band */
+.cta{background:var(--civora-indigo-deep);color:var(--civora-paper)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:center}
+.cta h2{color:var(--civora-paper)}
+.cta p{color:#e3dcee;margin-top:14px;max-width:48ch}
+.cta .btn{margin-top:28px}
+.cta a:focus-visible{outline-color:var(--civora-paper)}
+.founder{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:end}
+.founder .door{width:132px;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;background:var(--civora-indigo);box-shadow:0 0 0 2px var(--civora-indigo-deep),0 0 0 4px rgba(251,246,238,.5)}
+.founder .door img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.founder strong{display:block;font:700 1.5rem/1.2 var(--civora-font-display);color:var(--civora-paper)}
+.founder p{margin:4px 0 0;font-size:1rem;line-height:1.5;color:#e3dcee}
+.founder a,.founder a:hover{color:#fff}
+.strip{height:36px;background:var(--civora-indigo) var(--mr);background-size:22px 22px;background-position:center}
+
+footer{padding-block:28px 40px;font-size:.9375rem;color:var(--civora-muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer p{max-width:none}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .hero p.lead{max-width:40ch}
+  .split{grid-template-columns:1fr}
+  .cta .wrap{grid-template-columns:1fr}
+  .plan{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name price" "what what" "act act"}
+  .plan > :nth-child(1){grid-area:name}
+  .plan > :nth-child(2){grid-area:price;text-align:right}
+  .plan > :nth-child(3){grid-area:what}
+  .plan > :nth-child(4){grid-area:act;justify-self:start;margin-top:6px}
+}
+@media (max-width:720px){
+  .nav a.hide-sm{display:none}
+  .brand span{display:none}
+  .offers{grid-template-columns:1fr}
+  .offer{padding-right:0}
+  .offer + .offer{padding-left:0;border-left:0;border-top:1px solid var(--civora-rule);margin-top:28px}
+  .hero .actions .btn{width:100%}
+  .hero p.small{display:none}
+  .hero p.lead{margin-top:18px}
+  .hero .actions{margin-top:24px}
+  .sheet__bar{flex-direction:column;align-items:stretch;gap:2px}
+  .sheet__stamp{order:-1;padding-bottom:6px}
+  .grid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .grid,.grid tbody,.grid tr,.grid td{display:block;width:100%}
+  .grid tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 14px;padding:12px 14px;border-bottom:1px solid var(--civora-rule)}
+  .grid tr:last-child{border-bottom:0}
+  .grid td{padding:0;border:0}
+  .grid td.who{grid-column:1 / -1;grid-row:1}
+  .grid td.r{text-align:left}
+  .grid td.val{grid-column:1;grid-row:2;font-weight:600}
+  .grid td.end{grid-column:2;grid-row:2;color:var(--civora-muted)}
+  .grid td.left{grid-column:3;grid-row:2;text-align:right}
+  .grid--opp td.sup{grid-column:1 / -1;grid-row:2;color:var(--civora-muted);font-size:.875rem}
+  .grid--opp td.sup::before{content:"Dodávateľ: "}
+  .grid--opp td.val{grid-row:3}
+  .grid--opp td.left{grid-column:2 / -1;grid-row:3}
+  .founder .door{width:108px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .panel-in tbody tr{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Preskočiť na obsah</a>
+
+<header class="wrap top">
+  <a class="brand" href="./" aria-label="Civora pre dodávateľov, úvod"><img src="brand/wordmark-on-paper.svg" alt="Civora" width="132" height="38"><span>pre dodávateľov verejného sektora</span></a>
+  <nav class="nav" aria-label="Hlavná navigácia">
+    <a class="hide-sm" href="#ako">Ako čítame register</a>
+    <a href="#plany">Plány</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main id="obsah">
+  <div class="wrap hero">
+    <div>
+      <h1>Vedzte o končiacich zmluvách skôr ako konkurencia</h1>
+      <p class="lead">Čítame Centrálny register zmlúv aj s dodatkami. Ukážeme vám, ktoré vaše zmluvy končia a ktoré zmluvy iných dodávateľov sa čoskoro uvoľnia.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:denys@civora.sk?subject=I%C4%8CO%20pre%20preh%C4%BEad%20zml%C3%BAv&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Ana%C5%A1e%20I%C4%8CO%20je%3A%20%0A%0APo%C5%A1lite%20n%C3%A1m%2C%20pros%C3%ADm%2C%20prv%C3%BD%20preh%C4%BEad%20zml%C3%BAv.%0A">Pošlite IČO, prvý prehľad zadarmo</a>
+        <a class="link" href="#plany">Pozrieť plány</a>
+      </div>
+      <p class="small">Stačí odpovedať e-mailom. Prehľad príde ako tabuľka pre Excel, s odkazom na každú zmluvu v registri.</p>
+    </div>
+
+    <figure class="sheet" aria-label="Ukážka prehľadu zmlúv" style="margin:0">
+      <div class="sheet__bar">
+        <div class="tabs" role="tablist" aria-label="Hárky prehľadu">
+          <button class="tab" role="tab" id="t-moje" aria-selected="true" aria-controls="p-moje">Moje zmluvy</button>
+          <button class="tab" role="tab" id="t-prilez" aria-selected="false" aria-controls="p-prilez" tabindex="-1">Príležitosti</button>
+        </div>
+        <span class="sheet__stamp">stav CRZ k 30.11.2026</span>
+      </div>
+
+      <div role="tabpanel" id="p-moje" aria-labelledby="t-moje">
+        <table class="grid">
+          <thead><tr><th scope="col">Obstarávateľ a predmet</th><th scope="col" class="r">Hodnota</th><th scope="col" class="r">Platí do</th><th scope="col" class="r">Zostáva</th></tr></thead>
+          <tbody>
+            <tr style="--i:0"><td class="who"><strong>Vojenské športové centrum DUKLA</strong><span>Zmluva o poskytovaní služby</span></td><td class="r num val">114&nbsp;660,00&nbsp;€</td><td class="r num end">31.12.2026</td><td class="r left"><span class="days days--soon num">31 dní</span></td></tr>
+            <tr style="--i:1"><td class="who"><strong>SUBSIDIUM, zariadenie pre seniorov</strong><span>Zmluva o poskytovaní služieb</span></td><td class="r num val">118&nbsp;440,00&nbsp;€</td><td class="r num end">31.12.2026</td><td class="r left"><span class="days days--soon num">31 dní</span></td></tr>
+            <tr style="--i:2"><td class="who"><strong>Slovenský vodohospodársky podnik</strong><span>Rámcová zmluva, strážna služba</span><span class="note">8 dodatkov, pôvodne platila do 16.10.2025</span></td><td class="r num val">1&nbsp;361&nbsp;110,46&nbsp;€</td><td class="r num end">15.01.2027</td><td class="r left"><span class="days days--soon num">46 dní</span></td></tr>
+            <tr style="--i:3"><td class="who"><strong>Ústredie práce, sociálnych vecí a rodiny</strong><span>Bezpečnostná služba č. 179/123/2023</span></td><td class="r num val">82&nbsp;677,22&nbsp;€</td><td class="r num end">09.02.2027</td><td class="r left"><span class="days days--mid num">71 dní</span></td></tr>
+            <tr style="--i:4"><td class="who"><strong>Psychiatrická nemocnica Pezinok</strong><span>Zmluva o poskytovaní bezpečnostnej služby</span><span class="note">Nová zmluva do 31.12.2028 už je v registri</span></td><td class="r num val">654&nbsp;897,60&nbsp;€</td><td class="r num end">31.12.2026</td><td class="r left"><span class="days days--renewed">obnovená</span></td></tr>
+            <tr style="--i:5"><td class="who"><strong>MH Invest, s.r.o.</strong><span>Zmluva o poskytovaní strážnej služby</span></td><td class="r num val">141&nbsp;036,00&nbsp;€</td><td class="r num end">31.08.2027</td><td class="r left"><span class="days num">274 dní</span></td></tr>
+            <tr style="--i:6"><td class="who"><strong>Krajský súd v Banskej Bystrici</strong><span>Zmluva o vykonaní upratovacích služieb</span></td><td class="r num val">48&nbsp;295,80&nbsp;€</td><td class="r end">neurčito</td><td class="r left"><span class="days days--none">bez konca</span></td></tr>
+          </tbody>
+        </table>
+        <p class="sheet__foot">Skutočné zmluvy jedného dodávateľa strážnych a upratovacích služieb z CRZ, bez jeho názvu a bez odkazov. Vo vašom prehľade má každá zmluva odkaz do registra.</p>
+      </div>
+
+      <div role="tabpanel" id="p-prilez" aria-labelledby="t-prilez" hidden>
+        <table class="grid grid--opp">
+          <thead><tr><th scope="col">Obstarávateľ a predmet</th><th scope="col">Súčasný dodávateľ</th><th scope="col" class="r">Hodnota</th><th scope="col" class="r">Platí do</th></tr></thead>
+          <tbody>
+            <tr style="--i:0"><td class="who"><a href="https://www.crz.gov.sk/zmluva/12899310/">Bratislavské centrum služieb</a><span>Rámcová dohoda na nákup hardvéru</span></td><td class="sup">flex-it, s.r.o.</td><td class="r num val">360&nbsp;251,75&nbsp;€</td><td class="r left"><span class="days days--soon num">31.12.2026</span></td></tr>
+            <tr style="--i:1"><td class="who"><a href="https://www.crz.gov.sk/zmluva/10225950/">Mesto Žarnovica</a><span>Servis a správa výpočtovej techniky</span></td><td class="sup">Rolinec Company, s.r.o.</td><td class="r num val">20&nbsp;664,00&nbsp;€</td><td class="r left"><span class="days days--soon num">31.12.2026</span></td></tr>
+            <tr style="--i:2"><td class="who"><a href="https://www.crz.gov.sk/zmluva/11879196/">Základná škola Štúrova, Myjava</a><span>IT outsourcing</span></td><td class="sup">compIT s.r.o.</td><td class="r num val">19&nbsp;200,00&nbsp;€</td><td class="r left"><span class="days days--soon num">31.12.2026</span></td></tr>
+            <tr style="--i:3"><td class="who"><a href="https://www.crz.gov.sk/zmluva/9123151/">Mesto Dunajská Streda</a><span>Licencie a rozšírenie antivírusu</span></td><td class="sup">iServices s. r. o.</td><td class="r num val">79&nbsp;162,04&nbsp;€</td><td class="r left"><span class="days days--mid num">25.02.2027</span></td></tr>
+            <tr style="--i:4"><td class="who"><a href="https://www.crz.gov.sk/zmluva/12177922/">Trenčiansky samosprávny kraj</a><span>Podpora IKT vybavenia</span></td><td class="sup">BSC Line, s.r.o.</td><td class="r num val">91&nbsp;020,00&nbsp;€</td><td class="r left"><span class="days num">01.04.2027</span></td></tr>
+            <tr style="--i:5"><td class="who"><a href="https://www.crz.gov.sk/zmluva/12192890/">Mesto Poprad</a><span>Služby v oblasti informačných technológií</span></td><td class="sup">CDP, spol. s r.o.</td><td class="r num val">8&nbsp;364,00&nbsp;€</td><td class="r left"><span class="days num">02.04.2027</span></td></tr>
+            <tr style="--i:6"><td class="who"><a href="https://www.crz.gov.sk/zmluva/12226368/">Mesto Martin</a><span>Riadenie kybernetickej bezpečnosti</span></td><td class="sup">Cyllium SK, s.r.o.</td><td class="r num val">9&nbsp;490,00&nbsp;€</td><td class="r left"><span class="days num">15.04.2027</span></td></tr>
+          </tbody>
+        </table>
+        <p class="sheet__foot">Končiace IT zmluvy iných dodávateľov z CRZ. V prehľade ich dostanete pre svoju oblasť a svoj kraj.</p>
+      </div>
+    </figure>
+  </div>
+
+  <section class="wrap" aria-labelledby="h-ponuka" style="padding-top:0">
+    <div class="offers-head">
+      <h2 id="h-ponuka">Jeden register, dva pohľady</h2>
+      <p>Obe tabuľky stoja na tých istých údajoch. Jedna stráži to, čo už máte. Druhá ukazuje, čo sa čoskoro otvorí.</p>
+    </div>
+    <div class="offers">
+      <div class="offer">
+        <h3>Moje zmluvy</h3>
+        <p>Všetky vaše zmluvy a dodatky z CRZ v jednej tabuľke, s hodnotou, dátumom konca a odkazom. Ozveme sa, keď sa blíži koniec zmluvy alebo keď sa v registri objaví nová zmluva či dodatok s vaším IČO.</p>
+        <p class="for">Pre firmy s desiatkami zmlúv s obcami, školami a úradmi.</p>
+      </div>
+      <div class="offer">
+        <h3>Príležitosti</h3>
+        <p>Zmluvy iných dodávateľov vo vašom odbore, ktoré čoskoro končia: kto je obstarávateľ, kto dodáva dnes, za koľko a dokedy. O konci zmluvy viete mesiace vopred, nie až z vyhlásenej súťaže.</p>
+        <p class="for">Pre obchod, ktorý chce prísť k obstarávateľovi včas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="ako" aria-labelledby="h-ako">
+    <div class="wrap split">
+      <div class="lede">
+        <h2 id="h-ako">Ako čítame register</h2>
+        <p>Všetko je z Centrálneho registra zmlúv. Nič neodhadujeme a pri každom riadku je odkaz na zmluvu, aby ste si ju mohli overiť.</p>
+        <p class="stat"><strong class="num">84&nbsp;%</strong>IT zmlúv, ktoré sa obnovujú, zostáva u toho istého dodávateľa. Kto pozná koniec svojej zmluvy včas, má ju v rukách. Kto pozná cudzí, má šancu na zvyšných 16&nbsp;%.</p>
+      </div>
+      <div>
+        <ul class="checks">
+          <li class="lit"><h3>Dodatky posúvajú koniec</h3><p>Dátum konca berieme z posledného dodatku. Zmluva, ktorú dodatok predĺžil, sa medzi končiacimi neukáže.</p></li>
+          <li><h3>Obnovené zmluvy spoznáme</h3><p>Keď už je v registri nová zmluva s tým istým obstarávateľom, staršiu označíme ako obnovenú.</p></li>
+          <li><h3>Zmluvy na dobu neurčitú nekončia</h3><p>Zmluvu bez dátumu konca nikdy neoznačíme ako končiacu.</p></li>
+          <li><h3>Len firmy s IČO</h3><p>Fyzické osoby a strany bez platného IČO v prehľadoch nie sú.</p></li>
+        </ul>
+        <p class="checks-note">Nevyčerpanú sumu zmluvy z registra nezistíme. CRZ zverejňuje zmluvy a dodatky, platby nie.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="plany" aria-labelledby="h-plany">
+    <div class="plans-head">
+      <div>
+        <h2 id="h-plany">Plány</h2>
+        <p>Webovú aplikáciu práve pripravujeme. Dovtedy posielame prehľady e-mailom a prvý je zadarmo.</p>
+      </div>
+      <div class="switch" role="group" aria-label="Obdobie platby">
+        <button type="button" aria-pressed="true" data-period="m">Mesačne</button>
+        <button type="button" aria-pressed="false" data-period="y">Ročne</button>
+      </div>
+    </div>
+    <ul class="ledger">
+      <li class="plan"><h3>Zadarmo</h3><p class="price"><span data-m="0&nbsp;€" data-y="0&nbsp;€">0&nbsp;€</span></p><p class="what">1 sledovanie · mesačný e-mail s 5 najväčšími zmluvami</p><a class="btn btn--line" href="mailto:denys@civora.sk?subject=Pl%C3%A1n%20Zadarmo%20%28zmluvy.civora.sk%29&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Am%C3%A1me%20z%C3%A1ujem%20o%20pl%C3%A1n%20Zadarmo.%20Na%C5%A1e%20I%C4%8CO%20je%3A%20%0A">Chcem Zadarmo</a></li>
+      <li class="plan"><h3>Štart</h3><p class="price"><span data-m="19&nbsp;€" data-y="190&nbsp;€">19&nbsp;€</span><small data-m="/ mesiac" data-y="/ rok">/ mesiac</small></p><p class="what">2 sledovania · týždenný e-mail · celý radar na webe</p><a class="btn btn--line" href="mailto:denys@civora.sk?subject=Pl%C3%A1n%20%C5%A0tart%20%28zmluvy.civora.sk%29&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Am%C3%A1me%20z%C3%A1ujem%20o%20pl%C3%A1n%20%C5%A0tart.%20Na%C5%A1e%20I%C4%8CO%20je%3A%20%0A">Chcem Štart</a></li>
+      <li class="plan plan--pick"><h3>Pro<span class="badge">Odporúčame</span></h3><p class="price"><span data-m="49&nbsp;€" data-y="490&nbsp;€">49&nbsp;€</span><small data-m="/ mesiac" data-y="/ rok">/ mesiac</small></p><p class="what">5 sledovaní · denný e-mail · export do Excelu</p><a class="btn btn--line" href="mailto:denys@civora.sk?subject=Pl%C3%A1n%20Pro%20%28zmluvy.civora.sk%29&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Am%C3%A1me%20z%C3%A1ujem%20o%20pl%C3%A1n%20Pro.%20Na%C5%A1e%20I%C4%8CO%20je%3A%20%0A">Chcem Pro</a></li>
+      <li class="plan"><h3>Tím</h3><p class="price"><span data-m="149&nbsp;€" data-y="1&nbsp;490&nbsp;€">149&nbsp;€</span><small data-m="/ mesiac" data-y="/ rok">/ mesiac</small></p><p class="what">5 používateľov · 25 sledovaní · denný e-mail · export do Excelu</p><a class="btn btn--line" href="mailto:denys@civora.sk?subject=Pl%C3%A1n%20T%C3%ADm%20%28zmluvy.civora.sk%29&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Am%C3%A1me%20z%C3%A1ujem%20o%20pl%C3%A1n%20T%C3%ADm.%20Na%C5%A1e%20I%C4%8CO%20je%3A%20%0A">Chcem Tím</a></li>
+    </ul>
+    <div class="plans-foot">
+      <p>Pri ročnej platbe sú dva mesiace zadarmo. Ceny sú bez DPH.</p>
+      <p>Sledovanie je odbor, napríklad IT a softvér, alebo vaše vlastné IČO.</p>
+    </div>
+  </section>
+
+  <section class="cta" id="kontakt" aria-labelledby="h-kontakt">
+    <div class="wrap">
+      <div>
+        <h2 id="h-kontakt">Pošlite IČO. Prvý prehľad je zadarmo.</h2>
+        <p>Pozriem sa na vaše zmluvy v registri a pošlem vám ich v tabuľke pre Excel, aj s tými, ktoré čoskoro končia. Ak niečo nesedí, napíšte mi a opravím to.</p>
+        <a class="btn" href="mailto:denys@civora.sk?subject=I%C4%8CO%20pre%20preh%C4%BEad%20zml%C3%BAv&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Ana%C5%A1e%20I%C4%8CO%20je%3A%20%0A%0APo%C5%A1lite%20n%C3%A1m%2C%20pros%C3%ADm%2C%20prv%C3%BD%20preh%C4%BEad%20zml%C3%BAv.%0A">Napísať e-mail</a>
+      </div>
+      <div class="founder">
+        <div class="door"><img src="img/denys.jpg" alt="Denys Kozlov" width="519" height="693" loading="lazy"></div>
+        <div>
+          <strong>Denys Kozlov</strong>
+          <p>Civora, prehľady zmlúv z CRZ</p>
+          <p><a href="tel:+421944926570">+421 944 926 570</a><br><a href="mailto:denys@civora.sk">denys@civora.sk</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="strip" aria-hidden="true"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Zdroj údajov: Centrálny register zmlúv, Úrad vlády SR (<a href="https://www.crz.gov.sk/">crz.gov.sk</a>), licencia CC BY 4.0.</p>
+    <p><a href="https://civora.sk/">civora.sk</a> · © 2026 Civora</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(tab,focus){
+    tabs.forEach(function(t){
+      var on=t===tab, p=document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected',on?'true':'false');
+      t.tabIndex=on?0:-1;
+      p.hidden=!on;
+      if(on){p.classList.remove('panel-in');void p.offsetWidth;p.classList.add('panel-in')}
+    });
+    if(focus)tab.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t)});
+    t.addEventListener('keydown',function(e){
+      var k=e.key, n=null;
+      if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      else if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      else if(k==='Home')n=tabs[0];
+      else if(k==='End')n=tabs[tabs.length-1];
+      if(n){e.preventDefault();show(n,true)}
+    });
+  });
+  var sw=[].slice.call(document.querySelectorAll('.switch button'));
+  sw.forEach(function(b){
+    b.addEventListener('click',function(){
+      var per=b.getAttribute('data-period');
+      sw.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      document.querySelectorAll('[data-'+per+']').forEach(function(el){el.innerHTML=el.getAttribute('data-'+per)});
+    });
+  });
+})();
+</script>
+</body>
+</html>
