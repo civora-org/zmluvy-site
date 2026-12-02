@@ -147,3 +147,17 @@ footer p:first-child{flex-basis:100%}
   .az{position:static}
   .az-group{scroll-margin-top:0}
 }
+
+/* sign-up form (form.signup, posted to radar serve) */
+.signup{display:grid;gap:6px;margin:22px auto 0;max-width:340px;text-align:left}
+.signup label{font-size:.9375rem;font-weight:600;color:var(--civora-ink)}
+.signup input{width:100%;min-height:48px;margin-bottom:8px;padding:0 16px;border:1px solid var(--sheet-line);border-radius:var(--civora-radius);background:#fff;color:var(--civora-ink);font:inherit;font-size:1.0625rem}
+.signup input:focus-visible{outline:3px solid var(--civora-indigo);outline-offset:1px;border-color:var(--civora-indigo)}
+.ask .signup .btn,.signup .btn{width:100%;margin-top:4px;cursor:pointer;font-family:inherit}
+.signup .btn[disabled]{opacity:.6;cursor:progress}
+.ask .signup p{margin:0;max-width:none}
+.signup__msg{padding:10px 14px;border-radius:var(--civora-radius);background:#fff;color:var(--civora-ink);font-size:1rem}
+.signup__msg:empty{display:none}
+.signup__msg.is-error{background:var(--civora-clay-tint)}
+.ask .signup .signup__fine,.signup__fine{margin-top:4px;color:var(--civora-muted);font-size:.875rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

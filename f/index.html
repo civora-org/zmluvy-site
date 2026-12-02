@@ -31,12 +31,23 @@
 <div>
 <p class="eyebrow">Zmluvy s verejným sektorom</p>
 <h1>Nájdite svoju firmu</h1>
-<p class="meta">Firmy s aspoň 5 zmluvami v CRZ od 1.12.2023, podľa abecedy. Spolu <span class="num">11 419</span>, stav CRZ k 30.11.2026.</p>
+<p class="meta">Firmy s aspoň 5 zmluvami v CRZ od 1.12.2023, podľa abecedy. Spolu <span class="num">11 419</span>, stav CRZ k 02.12.2026.</p>
 </div>
 <aside class="ask" aria-labelledby="h-ask">
 <h2 id="h-ask">Vašu firmu tu nenájdete?</h2>
-<p>Pošlite nám IČO a prehľad vašich zmlúv z registra vám pošleme e-mailom.</p>
-<a class="btn" href="mailto:denys@civora.sk?subject=Moje%20zmluvy&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Ana%C5%A1e%20I%C4%8CO%20je%3A%20%0A%0APo%C5%A1lite%20n%C3%A1m%2C%20pros%C3%ADm%2C%20preh%C4%BEad%20na%C5%A1ich%20zml%C3%BAv.%0A">Pošlite nám IČO</a>
+<p>Zadajte IČO a prehľad vašich zmlúv z registra vám pošleme e-mailom.</p>
+<form class="signup" action="https://subfloor-roster-pagan.ngrok-free.dev/api/signup" method="post">
+<label for="su-ico">IČO firmy</label>
+<input id="su-ico" name="ico" value="" inputmode="numeric" maxlength="10" required>
+<label for="su-email">Váš e-mail</label>
+<input id="su-email" name="email" type="email" autocomplete="email" placeholder="meno@firma.sk" required>
+<input type="hidden" name="plan" value="free">
+<input type="hidden" name="page" value="/f/">
+<div class="hp" aria-hidden="true"><label for="su-web">Nevypĺňajte</label><input id="su-web" name="web" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit">Posielajte mi prehľad</button>
+<p class="signup__msg" role="status" aria-live="polite"></p>
+<p class="signup__fine">Prvý prehľad pošleme hneď, ďalšie raz mesačne. Odhlásiť sa môžete odpoveďou na ktorýkoľvek e-mail.</p>
+</form>
 <p class="links"><a href="/#plany">Plány a ceny</a> · <a href="/">Čo robí Civora</a></p>
 </aside>
 </div>
@@ -11601,10 +11612,11 @@
 </main>
 <footer>
 <div class="wrap">
-<p>Zdroj údajov: Centrálny register zmlúv, Úrad vlády SR (<a href="https://www.crz.gov.sk/">crz.gov.sk</a>), licencia CC BY 4.0. Údaje boli spracované a upravené. Stav CRZ k 30.11.2026. Register sledujeme od 1.1.2022, staršie zmluvy nemusia byť úplné.</p>
+<p>Zdroj údajov: Centrálny register zmlúv, Úrad vlády SR (<a href="https://www.crz.gov.sk/">crz.gov.sk</a>), licencia CC BY 4.0. Údaje boli spracované a upravené. Stav CRZ k 02.12.2026. Register sledujeme od 1.1.2022, staršie zmluvy nemusia byť úplné.</p>
 <p>Nesedí niečo? Napíšte na <a href="mailto:denys@civora.sk">denys@civora.sk</a>.</p>
 <p><a href="https://civora.sk/">civora.sk</a> · © 2026 Civora</p>
 </div>
 </footer>
+<script src="/f/signup.js" defer></script>
 </body>
 </html>

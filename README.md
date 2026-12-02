@@ -17,10 +17,10 @@ hand. Re-running it replaces them and removes pages of firms that no longer
 qualify.
 
 The sign-up forms (the `#kontakt` section here and the box on every firm page)
-post to `radar serve` at `https://radar.civora.sk/api/signup` in contract-radar,
+post to `radar serve` at `https://subfloor-roster-pagan.ngrok-free.dev/api/signup` in contract-radar
+(an ngrok tunnel to the founder's MacBook until it moves to radar.civora.sk),
 which subscribes the e-mail and sends the first overview. `f/signup.js`, also
 written by `radar pages`, sends them without leaving the page and offers an
 e-mail to denys@civora.sk when the server cannot be reached. The plan buttons
-link to `#kontakt` with `data-plan` and pick the plan in the form. Publish this
-only once `https://radar.civora.sk/healthz` answers (contract-radar
-`deploy/launchd/README.md`, "Sign-up form").
+link to `#kontakt` with `data-plan` and pick the plan in the form. Setup and
+follow-up: contract-radar `deploy/launchd/README.md`, "Sign-up form".
