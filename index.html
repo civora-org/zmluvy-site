@@ -185,6 +185,23 @@ footer{padding-block:28px 40px;font-size:.9375rem;color:var(--civora-muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 footer p{max-width:none}
 
+/* sign-up form (posted to radar serve; f/signup.js sends it without leaving the page) */
+.signup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;margin-top:28px;max-width:600px}
+.signup .field{display:grid;gap:6px;align-content:end}
+.signup label{font-size:.9375rem;font-weight:600}
+.signup input,.signup select{width:100%;min-height:48px;padding:0 16px;border:1px solid var(--sheet-line);border-radius:var(--civora-radius);background:#fff;color:var(--civora-ink);font:inherit;font-size:1.0625rem}
+.signup .btn{width:100%;cursor:pointer;font-family:inherit}
+.signup .btn[disabled]{opacity:.6;cursor:progress}
+.signup__msg{grid-column:1 / -1;padding:10px 14px;border-radius:var(--civora-radius);background:var(--civora-paper);font-size:1rem}
+.signup__msg:empty{display:none}
+.signup__msg.is-error{background:var(--civora-clay-tint)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cta .signup label{color:var(--civora-paper)}
+.cta .signup .btn{margin-top:0}
+.cta .signup p{margin:0;max-width:none}
+.cta .signup .signup__msg{color:var(--civora-ink)}
+.cta .signup .signup__msg a{color:var(--civora-indigo)}
+.cta .signup .signup__fine{grid-column:1 / -1;font-size:.9375rem;color:#e3dcee}
 @media (max-width:980px){
   .hero{grid-template-columns:1fr}
   .hero p.lead{max-width:40ch}
@@ -197,6 +214,7 @@ footer p{max-width:none}
   .plan > :nth-child(4){grid-area:act;justify-self:start;margin-top:6px}
 }
 @media (max-width:720px){
+  .signup{grid-template-columns:1fr}
   .nav a.hide-sm{display:none}
   .brand span{display:none}
   .offers{grid-template-columns:1fr}
@@ -249,10 +267,10 @@ footer p{max-width:none}
       <h1>Vedzte o končiacich zmluvách skôr ako konkurencia</h1>
       <p class="lead">Čítame Centrálny register zmlúv aj s dodatkami. Ukážeme vám, ktoré vaše zmluvy končia a ktoré zmluvy iných dodávateľov sa čoskoro uvoľnia.</p>
       <div class="actions">
-        <a class="btn" href="mailto:denys@civora.sk?subject=I%C4%8CO%20pre%20preh%C4%BEad%20zml%C3%BAv&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Ana%C5%A1e%20I%C4%8CO%20je%3A%20%0A%0APo%C5%A1lite%20n%C3%A1m%2C%20pros%C3%ADm%2C%20prv%C3%BD%20preh%C4%BEad%20zml%C3%BAv.%0A">Pošlite IČO, prvý prehľad zadarmo</a>
+        <a class="btn" href="#kontakt">Pošlite IČO, prvý prehľad zadarmo</a>
         <a class="link" href="#plany">Pozrieť plány</a>
       </div>
-      <p class="small">Stačí odpovedať e-mailom. Prehľad príde ako tabuľka pre Excel, s odkazom na každú zmluvu v registri.</p>
+      <p class="small">Stačí IČO a e-mail. Prehľad príde hneď ako tabuľka pre Excel, s odkazom na každú zmluvu v registri.</p>
     </div>
 
     <figure class="sheet" aria-label="Ukážka prehľadu zmlúv" style="margin:0">
@@ -349,10 +367,10 @@ footer p{max-width:none}
       </div>
     </div>
     <ul class="ledger">
-      <li class="plan"><h3>Zadarmo</h3><p class="price"><span data-m="0&nbsp;€" data-y="0&nbsp;€">0&nbsp;€</span></p><p class="what">1 sledovanie · mesačný e-mail s 5 najväčšími zmluvami</p><a class="btn btn--line" href="mailto:denys@civora.sk?subject=Pl%C3%A1n%20Zadarmo%20%28zmluvy.civora.sk%29&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Am%C3%A1me%20z%C3%A1ujem%20o%20pl%C3%A1n%20Zadarmo.%20Na%C5%A1e%20I%C4%8CO%20je%3A%20%0A">Chcem Zadarmo</a></li>
-      <li class="plan"><h3>Štart</h3><p class="price"><span data-m="19&nbsp;€" data-y="190&nbsp;€">19&nbsp;€</span><small data-m="/ mesiac" data-y="/ rok">/ mesiac</small></p><p class="what">2 sledovania · týždenný e-mail · celý radar na webe</p><a class="btn btn--line" href="mailto:denys@civora.sk?subject=Pl%C3%A1n%20%C5%A0tart%20%28zmluvy.civora.sk%29&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Am%C3%A1me%20z%C3%A1ujem%20o%20pl%C3%A1n%20%C5%A0tart.%20Na%C5%A1e%20I%C4%8CO%20je%3A%20%0A">Chcem Štart</a></li>
-      <li class="plan plan--pick"><h3>Pro<span class="badge">Odporúčame</span></h3><p class="price"><span data-m="49&nbsp;€" data-y="490&nbsp;€">49&nbsp;€</span><small data-m="/ mesiac" data-y="/ rok">/ mesiac</small></p><p class="what">5 sledovaní · denný e-mail · export do Excelu</p><a class="btn btn--line" href="mailto:denys@civora.sk?subject=Pl%C3%A1n%20Pro%20%28zmluvy.civora.sk%29&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Am%C3%A1me%20z%C3%A1ujem%20o%20pl%C3%A1n%20Pro.%20Na%C5%A1e%20I%C4%8CO%20je%3A%20%0A">Chcem Pro</a></li>
-      <li class="plan"><h3>Tím</h3><p class="price"><span data-m="149&nbsp;€" data-y="1&nbsp;490&nbsp;€">149&nbsp;€</span><small data-m="/ mesiac" data-y="/ rok">/ mesiac</small></p><p class="what">5 používateľov · 25 sledovaní · denný e-mail · export do Excelu</p><a class="btn btn--line" href="mailto:denys@civora.sk?subject=Pl%C3%A1n%20T%C3%ADm%20%28zmluvy.civora.sk%29&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Am%C3%A1me%20z%C3%A1ujem%20o%20pl%C3%A1n%20T%C3%ADm.%20Na%C5%A1e%20I%C4%8CO%20je%3A%20%0A">Chcem Tím</a></li>
+      <li class="plan"><h3>Zadarmo</h3><p class="price"><span data-m="0&nbsp;€" data-y="0&nbsp;€">0&nbsp;€</span></p><p class="what">1 sledovanie · mesačný e-mail s 5 najväčšími zmluvami</p><a class="btn btn--line" href="#kontakt" data-plan="free">Chcem Zadarmo</a></li>
+      <li class="plan"><h3>Štart</h3><p class="price"><span data-m="19&nbsp;€" data-y="190&nbsp;€">19&nbsp;€</span><small data-m="/ mesiac" data-y="/ rok">/ mesiac</small></p><p class="what">2 sledovania · týždenný e-mail · celý radar na webe</p><a class="btn btn--line" href="#kontakt" data-plan="start">Chcem Štart</a></li>
+      <li class="plan plan--pick"><h3>Pro<span class="badge">Odporúčame</span></h3><p class="price"><span data-m="49&nbsp;€" data-y="490&nbsp;€">49&nbsp;€</span><small data-m="/ mesiac" data-y="/ rok">/ mesiac</small></p><p class="what">5 sledovaní · denný e-mail · export do Excelu</p><a class="btn btn--line" href="#kontakt" data-plan="pro">Chcem Pro</a></li>
+      <li class="plan"><h3>Tím</h3><p class="price"><span data-m="149&nbsp;€" data-y="1&nbsp;490&nbsp;€">149&nbsp;€</span><small data-m="/ mesiac" data-y="/ rok">/ mesiac</small></p><p class="what">5 používateľov · 25 sledovaní · denný e-mail · export do Excelu</p><a class="btn btn--line" href="#kontakt" data-plan="team">Chcem Tím</a></li>
     </ul>
     <div class="plans-foot">
       <p>Pri ročnej platbe sú dva mesiace zadarmo. Ceny sú bez DPH.</p>
@@ -364,8 +382,17 @@ footer p{max-width:none}
     <div class="wrap">
       <div>
         <h2 id="h-kontakt">Pošlite IČO. Prvý prehľad je zadarmo.</h2>
-        <p>Pozriem sa na vaše zmluvy v registri a pošlem vám ich v tabuľke pre Excel, aj s tými, ktoré čoskoro končia. Ak niečo nesedí, napíšte mi a opravím to.</p>
-        <a class="btn" href="mailto:denys@civora.sk?subject=I%C4%8CO%20pre%20preh%C4%BEad%20zml%C3%BAv&amp;body=Dobr%C3%BD%20de%C5%88%2C%0A%0Ana%C5%A1e%20I%C4%8CO%20je%3A%20%0A%0APo%C5%A1lite%20n%C3%A1m%2C%20pros%C3%ADm%2C%20prv%C3%BD%20preh%C4%BEad%20zml%C3%BAv.%0A">Napísať e-mail</a>
+        <p>Zadajte IČO a e-mail. Prehľad vašich zmlúv vám hneď pošleme v tabuľke pre Excel, aj s tými, ktoré čoskoro končia. Ak niečo nesedí, napíšte mi a opravím to.</p>
+        <form class="signup" action="https://radar.civora.sk/api/signup" method="post">
+          <div class="field"><label for="su-ico">IČO firmy</label><input id="su-ico" name="ico" inputmode="numeric" maxlength="10" placeholder="8 číslic" required></div>
+          <div class="field"><label for="su-email">Váš e-mail</label><input id="su-email" name="email" type="email" autocomplete="email" placeholder="meno@firma.sk" required></div>
+          <div class="field"><label for="su-plan">Plán</label><select id="su-plan" name="plan"><option value="free" selected>Zadarmo</option><option value="start">Štart, 19 € mesačne</option><option value="pro">Pro, 49 € mesačne</option><option value="team">Tím, 149 € mesačne</option></select></div>
+          <div class="field field--go"><button class="btn" type="submit">Poslať prvý prehľad</button></div>
+          <input type="hidden" name="page" value="/">
+          <div class="hp" aria-hidden="true"><label for="su-web">Nevypĺňajte</label><input id="su-web" name="web" tabindex="-1" autocomplete="off"></div>
+          <p class="signup__msg" role="status" aria-live="polite"></p>
+          <p class="signup__fine">Prvý prehľad pošleme hneď, ďalšie raz mesačne. Platené plány si zapíšeme, platby zatiaľ nevyberáme. Odhlásiť sa môžete odpoveďou na ktorýkoľvek e-mail.</p>
+        </form>
       </div>
       <div class="founder">
         <div class="door"><img src="img/denys.jpg" alt="Denys Kozlov" width="519" height="693" loading="lazy"></div>
@@ -421,5 +448,6 @@ footer p{max-width:none}
   });
 })();
 </script>
+<script src="f/signup.js" defer></script>
 </body>
 </html>
