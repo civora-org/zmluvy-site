@@ -18,7 +18,8 @@
   function planName(form) {
     var p = form.querySelector('[name=plan]');
     if (p && p.options) return p.options[p.selectedIndex].text;
-    return 'Zadarmo';
+    var names = {free: 'Zadarmo', start: 'Štart', pro: 'Pro', team: 'Tím'};
+    return (p && names[p.value]) || 'Zadarmo';
   }
 
   function fallback(form, msg) {

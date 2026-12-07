@@ -46,7 +46,19 @@
 <aside class="ask" aria-labelledby="h-ask">
 <h2 id="h-ask">Chcete tento přehled každý měsíc e-mailem?</h2>
 <p>Jednou měsíčně pošleme nové smlouvy z registru, odhad výročí a tabulku pro Excel.</p>
-<a class="btn" href="mailto:denys@civora.sk?subject=Moje%20smlouvy%3A%2021445575&amp;body=Dobr%C3%BD%20den%2C%0A%0Apo%C5%A1lete%20n%C3%A1m%20pros%C3%ADm%20p%C5%99ehled%20Moje%20smlouvy%20pro%20I%C4%8CO%2021445575%20ka%C5%BEd%C3%BD%20m%C4%9Bs%C3%ADc.%0A">Pošlete nám IČO</a>
+<form class="signup" action="https://subfloor-roster-pagan.ngrok-free.dev/api/signup" method="post">
+<label for="su-ico">IČO firmy</label>
+<input id="su-ico" name="ico" value="21445575" inputmode="numeric" maxlength="10" required>
+<label for="su-email">Váš e-mail</label>
+<input id="su-email" name="email" type="email" autocomplete="email" placeholder="jmeno@firma.cz" required>
+<input type="hidden" name="plan" value="free">
+<input type="hidden" name="country" value="cz">
+<input type="hidden" name="page" value="/cz/f/21445575/">
+<div class="hp" aria-hidden="true"><label for="su-web">Nevyplňujte</label><input id="su-web" name="web" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit">Posílejte mi přehled</button>
+<p class="signup__msg" role="status" aria-live="polite"></p>
+<p class="signup__fine">První přehled pošleme hned, další jednou měsíčně. Odhlásit se můžete odpovědí na kterýkoli e-mail.</p>
+</form>
 </aside>
 </div>
 <div class="wrap">
@@ -132,5 +144,6 @@
 <p><a href="https://civora.sk/">civora.sk</a> · <a href="/" hreflang="sk" lang="sk">Firmy na Slovensku</a> · © 2026 Civora</p>
 </div>
 </footer>
+<script src="/cz/f/signup.js" defer></script>
 </body>
 </html>
